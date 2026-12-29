@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aljazeeratravel.com/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="so" href="https://aljazeeratravel.com/?lang=so" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://aljazeeratravel.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aljazeeratravel.com/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aljazeeratravel.com/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aljazeeratravel.com/" />
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=turkey</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=countries</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=hajj-umrah</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=cargo</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=booking-hotel</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=real-estate</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=car-sale-rental</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=travel-scholarship-health</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aljazeeratravel.com/?section=divisions&amp;division=showroom-marketing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+</urlset>

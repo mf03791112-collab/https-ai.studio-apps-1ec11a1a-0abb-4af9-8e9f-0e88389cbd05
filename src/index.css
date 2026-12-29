@@ -1,0 +1,567 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Default: Light Theme */
+    --app-bg: #f1f5f9;
+    --app-surface: #ffffff;
+    --app-surface-muted: #f8fafc;
+    --app-border: #e2e8f0;
+    --app-text: #0f172a;
+    --app-text-secondary: #475569;
+    --app-text-muted: #64748b;
+  }
+
+  :root[data-theme="white"] {
+    /* Pure Bright White Light Theme */
+    --app-bg: #ffffff;
+    --app-surface: #ffffff;
+    --app-surface-muted: #ffffff;
+    --app-border: #e5e7eb;
+    --app-text: #090d16;
+    --app-text-secondary: #334155;
+    --app-text-muted: #64748b;
+  }
+
+  :root[data-theme="dark"],
+  :root.dark {
+    /* Deep Navy Dark Theme */
+    --app-bg: #081122;
+    --app-surface: #0f1a33;
+    --app-surface-muted: #13203d;
+    --app-border: #243454;
+    --app-text: #f1f5f9;
+    --app-text-secondary: #cbd5e1;
+    --app-text-muted: #94a3b8;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* White Light Theme: ultra-clean crisp white surfaces throughout */
+:root[data-theme="white"] #app-shell,
+:root[data-theme="white"] main {
+  background-color: #ffffff;
+}
+
+:root[data-theme="white"] .app-topbar,
+:root[data-theme="white"] .app-footer {
+  background-color: #ffffff;
+  border-color: #e5e7eb;
+}
+
+:root[data-theme="white"] #app-main .bg-slate-50,
+:root[data-theme="white"] #app-main .bg-slate-50\/75,
+:root[data-theme="white"] #app-main .bg-slate-50\/90,
+:root[data-theme="white"] #app-main .bg-\[\#f8fafc\],
+:root[data-theme="white"] #app-main .bg-\[\#f1f5f9\] {
+  background-color: #fcfdff;
+}
+
+:root[data-theme="white"] #app-main .rounded-2xl,
+:root[data-theme="white"] #app-main .rounded-xl {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+/* Dark Theme: scoped structural surface pairing preserving hero photos, CTAs, and brand logos */
+:root.dark #app-shell {
+  background-color: #081122;
+  color: #f1f5f9;
+}
+
+:root.dark .app-topbar,
+:root.dark .app-footer {
+  background-color: #0c162c;
+  border-color: #243454;
+  color: #e2e8f0;
+}
+
+:root.dark #app-main .bg-white:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .bg-white\/95:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .bg-white\/98:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  background-color: #0f1a33;
+}
+
+:root.dark #app-main .bg-slate-50:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .bg-slate-50\/75:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .bg-slate-50\/90:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .bg-\[\#f8fafc\]:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .bg-\[\#f1f5f9\]:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  background-color: #13203d;
+}
+
+:root.dark #app-main .bg-slate-100:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  background-color: #1a2a4a;
+}
+
+:root.dark #app-main .border-slate-100:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .border-slate-200:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .border-slate-300:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  border-color: #243454;
+}
+
+:root.dark #app-main .divide-slate-100:not([data-preserve-surface="true"] *) > :not(:first-child),
+:root.dark #app-main .divide-slate-200:not([data-preserve-surface="true"] *) > :not(:first-child) {
+  border-color: #243454;
+}
+
+:root.dark #app-main .text-slate-900:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .text-slate-800:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .text-\[\#0b1f44\]:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .text-\[\#0b2458\]:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  color: #f1f5f9;
+}
+
+:root.dark #app-main .text-slate-700:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main .text-slate-600:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  color: #cbd5e1;
+}
+
+:root.dark #app-main .text-slate-500:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  color: #94a3b8;
+}
+
+:root.dark #app-main input:not([type="checkbox"]):not([type="radio"]):not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main select:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *),
+:root.dark #app-main textarea:not([data-preserve-surface="true"]):not([data-preserve-surface="true"] *) {
+  background-color: #0a1428;
+  border-color: #2c3f63;
+  color: #f1f5f9;
+}
+
+:root.dark #app-main input:not([data-preserve-surface="true"] *)::placeholder,
+:root.dark #app-main textarea:not([data-preserve-surface="true"] *)::placeholder {
+  color: #64748b;
+}
+
+:root.dark #app-main .from-white:not([data-preserve-surface="true"]) {
+  --tw-gradient-from: #0f1a33;
+  --tw-gradient-to: rgb(15 26 51 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+:root.dark #app-main .via-\[\#f8fafc\]:not([data-preserve-surface="true"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), #111e38, var(--tw-gradient-to);
+}
+
+:root.dark #app-main .to-\[\#eef4fa\]:not([data-preserve-surface="true"]) {
+  --tw-gradient-to: #0b162d;
+}
+
+:root.dark #app-main .from-\[\#f4f6fa\]:not([data-preserve-surface="true"]) {
+  --tw-gradient-from: #0f1a33;
+  --tw-gradient-to: rgb(15 26 51 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+:root.dark #app-main .via-\[\#f8f9fc\]:not([data-preserve-surface="true"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), #111e38, var(--tw-gradient-to);
+}
+
+:root.dark #app-main .to-\[\#f2f5f9\]:not([data-preserve-surface="true"]) {
+  --tw-gradient-to: #0c1730;
+}
+
+/* Keep explicit bright-white logo & partner cards crisp inside Dark Theme */
+:root.dark [data-preserve-surface="true"] {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+:root.dark #app-main .cargo-preserve-scene {
+  background-image: linear-gradient(to bottom, #0b2444, #10325d, #0d3b66);
+}
+
+:root.dark #app-main .cargo-preserve-scene h2,
+:root.dark #app-main .cargo-preserve-scene .text-\[\#0b1f44\],
+:root.dark #app-main .cargo-preserve-scene .text-\[\#0b2458\] {
+  color: #f8fafc;
+}
+
+:root.dark #app-main .cargo-preserve-scene p,
+:root.dark #app-main .cargo-preserve-scene .text-slate-600 {
+  color: #dbeafe;
+}
+
+:root.dark #app-main .cargo-preserve-scene .text-\[\#b91c1c\] {
+  color: #f87171;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth Dual-Row Airline & Brand Marquee Movement */
+@keyframes airline-marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes airline-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes flight-glide {
+  0% {
+    transform: translate3d(-12%, 4px, 0) rotate(-6deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(52%, -6px, 0) rotate(-2deg);
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(112%, -18px, 0) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kenburns-slow {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.airline-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: airline-marquee-left 34s linear infinite;
+}
+
+.airline-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: airline-marquee-right 38s linear infinite;
+}
+
+.airline-marquee-viewport:hover .airline-track-left,
+.airline-marquee-viewport:hover .airline-track-right,
+.airline-track-paused {
+  animation-play-state: paused !important;
+}
+
+.airline-edge-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.animate-flight-glide {
+  animation: flight-glide 14s ease-in-out infinite;
+}
+
+.animate-kenburns-slow {
+  animation: kenburns-slow 18s ease-in-out infinite;
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 2.8s linear infinite;
+}
+
+.leaflet-container {
+  background: #040c18 !important;
+  font-family: var(--font-body);
+}
+
+.radar-tooltip {
+  background: rgba(6, 17, 33, 0.94) !important;
+  border: 1px solid rgba(34, 211, 238, 0.45) !important;
+  color: #f8fafc !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.radar-tooltip::before {
+  border-top-color: rgba(34, 211, 238, 0.45) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(7, 20, 38, 0.9) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(14, 116, 144, 0.9) !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(6, 17, 33, 0.72) !important;
+  color: #94a3b8 !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+/* Smooth Cargo & Logistics Freight Movement Animations */
+@keyframes cargo-ship-sail {
+  0% {
+    transform: translate3d(-10px, 0, 0) rotate(-0.6deg);
+  }
+  25% {
+    transform: translate3d(8px, -4px, 0) rotate(0.4deg);
+  }
+  50% {
+    transform: translate3d(20px, 1px, 0) rotate(0.7deg);
+  }
+  75% {
+    transform: translate3d(4px, -3px, 0) rotate(-0.3deg);
+  }
+  100% {
+    transform: translate3d(-10px, 0, 0) rotate(-0.6deg);
+  }
+}
+
+@keyframes cargo-wave-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cargo-cloud-drift {
+  0% {
+    transform: translate3d(-14%, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(114%, 0, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes cargo-cloud-drift-reverse {
+  0% {
+    transform: translate3d(110%, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(-20%, 0, 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes cargo-jet-cruise {
+  0% {
+    transform: translate3d(-18px, 6px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(18px, -8px, 0) rotate(0.8deg);
+  }
+  100% {
+    transform: translate3d(-18px, 6px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes cargo-truck-drive {
+  0% {
+    transform: translate3d(-16px, 0, 0);
+  }
+  50% {
+    transform: translate3d(16px, -2px, 0);
+  }
+  100% {
+    transform: translate3d(-16px, 0, 0);
+  }
+}
+
+@keyframes cargo-wheel-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cargo-road-dash {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-120px, 0, 0);
+  }
+}
+
+@keyframes cargo-skyline-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cargo-route-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cargo-iso-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-cargo-ship {
+  animation: cargo-ship-sail 8.5s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-cargo-wave {
+  animation: cargo-wave-drift 14s linear infinite;
+}
+
+.animate-cargo-wave-slow {
+  animation: cargo-wave-drift 22s linear infinite;
+}
+
+.animate-cargo-cloud {
+  animation: cargo-cloud-drift 28s linear infinite;
+}
+
+.animate-cargo-cloud-slow {
+  animation: cargo-cloud-drift-reverse 36s linear infinite;
+}
+
+.animate-cargo-jet {
+  animation: cargo-jet-cruise 6.5s ease-in-out infinite;
+}
+
+.animate-cargo-truck {
+  animation: cargo-truck-drive 5.2s ease-in-out infinite;
+}
+
+.animate-cargo-wheel {
+  animation: cargo-wheel-spin 1.15s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-cargo-road {
+  animation: cargo-road-dash 1.2s linear infinite;
+}
+
+.animate-cargo-skyline {
+  animation: cargo-skyline-scroll 26s linear infinite;
+}
+
+.animate-cargo-route {
+  stroke-dasharray: 6 6;
+  animation: cargo-route-flow 1.8s linear infinite;
+}
+
+.animate-cargo-float {
+  animation: cargo-iso-float 4.8s ease-in-out infinite;
+}
+
+.animate-cargo-float-delayed {
+  animation: cargo-iso-float 5.6s ease-in-out infinite;
+  animation-delay: 1.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airline-track-left,
+  .airline-track-right,
+  .animate-flight-glide,
+  .animate-kenburns-slow,
+  .animate-radar-sweep,
+  .animate-cargo-ship,
+  .animate-cargo-wave,
+  .animate-cargo-wave-slow,
+  .animate-cargo-cloud,
+  .animate-cargo-cloud-slow,
+  .animate-cargo-jet,
+  .animate-cargo-truck,
+  .animate-cargo-wheel,
+  .animate-cargo-road,
+  .animate-cargo-skyline,
+  .animate-cargo-route,
+  .animate-cargo-float,
+  .animate-cargo-float-delayed {
+    animation: none !important;
+  }
+}

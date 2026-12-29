@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Al Jazeera Travel Agency",
+  "description": "Seven-division travel, cargo import/export, hotel booking, real estate, car fleet, tickets/visa/scholarship/tourism/health, and showroom marketing platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
